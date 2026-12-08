@@ -1,0 +1,125 @@
+.brand-section {
+  max-width: 1450px;
+  margin-inline: auto;
+  padding: clamp(42px, 7vw, 102px) clamp(14px, 4vw, 64px);
+}
+
+.brand-section h1,
+.brand-section h2 {
+  margin: 0 0 clamp(24px, 4vw, 54px);
+  text-align: center;
+  font-size: clamp(23px, 4vw, 52px);
+  font-weight: 400;
+  letter-spacing: .05em;
+}
+
+.uk-label {
+  font-family: system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.catalog-nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(108px, 1fr);
+  gap: clamp(8px, 1.3vw, 18px);
+  overflow-x: auto;
+  padding: 5px 5px 18px;
+  text-align: center;
+}
+
+.catalog-nav a {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.catalog-nav a[aria-current="true"] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.category-photo {
+  display: block;
+  aspect-ratio: 3 / 4;
+  background: #c3c4c6 url("category-studio.webp") var(--x, 0%) var(--y, 0%) / 400% 200% no-repeat;
+}
+
+.catalog-results {
+  margin-top: 36px;
+}
+
+.catalog-results .art-card {
+  margin: 0;
+}
+
+.catalog-results .art-card > span:last-child {
+  padding: 14px 0 0;
+}
+
+.catalog-results .category-photo {
+  padding: 0;
+}
+
+.mens-banner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.mens-banner img {
+  width: min(100%, 860px);
+  height: auto;
+}
+
+.brand-link {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 2px;
+  border-bottom: 1px solid currentColor;
+  font-size: 12px;
+}
+
+.follow-grid {
+  max-width: 1050px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(7px, 3vw, 42px);
+  align-items: center;
+}
+
+.follow-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.follow-grid img:nth-child(2) {
+  aspect-ratio: 3 / 4;
+}
+
+.follow {
+  text-align: center;
+}
+
+.catalog-header {
+  position: static;
+  border-bottom: 1px solid #aaa7;
+}
+
+@media (max-width: 700px) {
+  .frame header nav,
+  .catalog-header nav {
+    gap: 12px;
+  }
+
+  .frame header nav .uk-label,
+  .catalog-header nav .uk-label {
+    font-size: 9px;
+  }
+}
