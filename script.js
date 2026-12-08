@@ -1,9 +1,38 @@
 const artworks=[{file:'blue',name:'Blue current'},{file:'silver',name:'Silver matter'},{file:'portrait',name:'Red silence'},{file:'eye',name:'Inner vision'}];
 const orbit=document.querySelector('.orbit'),dots=document.querySelector('.dots'),shirt=document.querySelector('#shirt-print');let current=0,position=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer,swap;
-// Eight orbit positions repeat the four artworks, creating a continuous ring.
-const cards=Array.from({length:8},(_,i)=>{const img=document.createElement('img'),art=artworks[i%4];img.src=`${art.file}.jpg`;img.alt=art.name;img.className='print';img.addEventListener('click',()=>go(i%4-current));orbit.append(img);return img;});
+// Repeat the four prints across twelve gallery positions.
+const cards = Array.from({ length: 12 }, (_, i) => {
+  const artwork = artworks[i % artworks.length];
+  const button = document.createElement('button');
+  const image = document.createElement('img');
+  button.className = 'print';
+  button.tabIndex = -1;
+  button.setAttribute('aria-label', `Show ${artwork.name}`);
+  image.src = `${artwork.file}.jpg`;
+  image.alt = '';
+  button.append(image);
+  button.addEventListener('click', () => go(i % artworks.length - current));
+  orbit.append(button);
+  return button;
+});
 artworks.forEach((art,i)=>{const dot=document.createElement('button');dot.setAttribute('aria-label',`Show ${art.name}`);dot.addEventListener('click',()=>go(i-current));dots.append(dot);const card=document.createElement('button');card.className='art-card';card.innerHTML=`<img src="${art.file}.jpg" alt="${art.name}" loading="lazy"><span>${art.name}<i>0${i+1}</i></span>`;card.addEventListener('click',()=>{go(i-current);document.querySelector('#gallery').scrollIntoView({behavior:'smooth'});});document.querySelector('.art-grid').append(card);});
-function render(){cards.forEach((card,i)=>{const angle=(i-position)*Math.PI/4,s=Math.sin(angle),depth=Math.cos(angle),scale=.55+(depth+1)*.25;card.style.transform=`translate(${s*510}%,${-75+(depth+1)*35}%) scale(${scale}) rotateY(${-s*42}deg)`;card.style.opacity=Math.abs(s)<.2?'0':String(.24+(depth+1)*.34);card.style.filter=`blur(${Math.max(0,-depth)*2.5}px)`;card.style.zIndex=depth>0?'4':'1';});Array.from(dots.children).forEach((d,i)=>d.setAttribute('aria-pressed',String(i===current)));document.querySelector('#counter').textContent=`0${current+1} / 04`;document.querySelector('#art-name').textContent=artworks[current].name;}
+function render() {
+  cards.forEach((card, i) => {
+    const angle = (i - position) * Math.PI / 6;
+    const side = Math.sin(angle);
+    const depth = Math.cos(angle);
+    const x = Math.sign(side) * Math.pow(Math.abs(side), .72) * 420;
+    const y = depth >= 0 ? 30 - depth * 18 : -15 + depth * 35;
+    const size = depth >= 0 ? .78 + depth * .31 : .56;
+    card.style.transform = `translate(${x}%, ${y}%) scale(${size}) rotateY(${-side * 54}deg)`;
+    card.style.opacity = Math.abs(side) < .12 ? '0' : depth >= 0 ? '1' : '.24';
+    card.style.filter = depth < 0 ? 'blur(3px)' : '';
+    card.style.pointerEvents = depth >= 0 && Math.abs(side) >= .12 ? 'auto' : 'none';
+    card.style.zIndex = depth >= 0 ? '2' : '1';
+  });
+  Array.from(dots.children).forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current)));
+  document.querySelector('#counter').textContent = `0${current + 1} / 04`;
+}
 function go(delta){clearTimeout(swap);position+=delta;current=((current+delta)%4+4)%4;shirt.style.opacity='0';swap=setTimeout(()=>{shirt.src=`${artworks[current].file}.jpg`;shirt.alt=artworks[current].name+' on T-shirt';shirt.style.opacity='1';},200);render();restart();}
 function restart(){clearInterval(timer);if(!paused&&!document.hidden)timer=setInterval(()=>go(1),5000);}
 const pause=document.querySelector('#pause');function setPause(){pause.textContent=paused?'▷':'●';pause.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');}pause.addEventListener('click',()=>{paused=!paused;setPause();restart();});document.querySelector('#prev').addEventListener('click',()=>go(-1));document.querySelector('#next').addEventListener('click',()=>go(1));document.addEventListener('visibilitychange',restart);document.addEventListener('keydown',e=>{if(document.querySelector('dialog').open)return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);});let startX;const hero=document.querySelector('.hero');hero.addEventListener('touchstart',e=>startX=e.changedTouches[0].clientX,{passive:true});hero.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>45)go(d<0?1:-1);},{passive:true});
