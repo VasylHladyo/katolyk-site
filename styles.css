@@ -274,7 +274,12 @@ dialog {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 0;
   background: var(--shirt-photo) center / 100% 100% no-repeat;
+}
+
+.scene .orbit {
+  z-index: 1;
 }
 
 .scene[data-shirt-color="graphite"] {
