@@ -163,3 +163,78 @@ body {
     bottom: 24%;
   }
 }
+
+/* Fit the entire framed gallery, including its controls, within the viewport. */
+.frame {
+  --page-padding: 24px;
+  --available-height: calc(100svh - var(--page-padding));
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) clamp(42px, 7svh, 78px) clamp(38px, 6svh, 69px);
+  width: min(100%, calc(var(--available-height) * 1.51));
+  height: var(--available-height);
+  max-height: calc((100vw - var(--page-padding)) / 1.51);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.frame .hero {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+.frame .slider-nav,
+.frame footer {
+  height: auto;
+}
+
+.frame .scene h1 {
+  font-size: clamp(30px, 6cqw, 112px);
+}
+
+@media (max-width: 700px) {
+  .frame {
+    --page-padding: 14px;
+    width: 100%;
+    max-height: none;
+    grid-template-rows: minmax(0, 1fr) 43px 39px;
+  }
+
+  .frame .scene h1 {
+    font-size: clamp(26px, 8cqw, 55px);
+  }
+
+  .frame .scene {
+    width: max(140%, calc(var(--available-height) * 1.18));
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
+@media (min-width: 701px) {
+  .frame header nav,
+  .frame header .utilities {
+    gap: clamp(10px, 3.2cqw, 54px);
+  }
+}
+
+@media (max-height: 500px) {
+  .frame header {
+    padding-block: 5px;
+  }
+
+  .frame .manifesto {
+    top: 13%;
+  }
+
+  .frame .caption {
+    bottom: 24%;
+    gap: 2px;
+  }
+
+  .frame .dots {
+    bottom: 26%;
+    gap: 5px;
+  }
+}
