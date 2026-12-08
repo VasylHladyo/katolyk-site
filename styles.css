@@ -238,3 +238,31 @@ body {
     gap: 5px;
   }
 }
+
+/* Continue the neutral gray sampled from the studio image's outer edges. */
+body {
+  --studio-gray: #cecccd;
+  --studio-height: min(100svh - 24px, (100vw - 24px) / 1.51);
+  background: var(--studio-gray) linear-gradient(
+    to bottom,
+    #c5c3c3 0%,
+    #cac8c9 25%,
+    #cac8c9 50%,
+    #d2cfd1 88%,
+    var(--studio-gray) 100%
+  ) top / 100% var(--studio-height) no-repeat;
+}
+
+.frame {
+  background-color: var(--studio-gray);
+}
+
+dialog {
+  background-color: #dedcdd;
+}
+
+@media (max-width: 700px) {
+  body {
+    --studio-height: calc(100svh - 14px);
+  }
+}
