@@ -267,37 +267,22 @@ dialog {
   }
 }
 
-/* Align the color layer to the garment in the studio photograph. */
-.scene::after {
+/* Complete studio photographs keep the garment edges and folds intact. */
+.scene[data-shirt-color="graphite"]::after,
+.scene[data-shirt-color="gray"]::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 3;
-  background: url("gallery-hero.png") center / 100% 100% no-repeat;
-  clip-path: polygon(
-    46.4% 44.6%, 47% 45.1%, 48.5% 45.2%, 50.5% 45.5%, 53.2% 45.9%,
-    54.8% 46.2%, 56% 47.2%, 57% 49.4%, 58% 53.8%, 59.2% 59.9%,
-    60.3% 62.9%, 58.9% 64.1%, 57.8% 64.9%, 56.4% 65%,
-    55.9% 62.9%, 55.8% 66.5%, 56.3% 69.4%, 57.1% 72.7%,
-    57.2% 74.8%, 56.6% 76.3%, 55.4% 77.3%, 53.5% 78.1%,
-    50.2% 78.2%, 47.5% 78.1%, 45% 77.9%, 43.5% 77.5%, 42.3% 76.7%,
-    41.8% 75%, 42.1% 72.9%, 42.9% 69.8%, 43.1% 67.1%, 43.4% 64.1%,
-    43.1% 62.7%, 42.7% 65.1%, 41.7% 64.8%, 40.4% 64.2%, 39.3% 62.9%,
-    40% 60%, 40.8% 55.2%, 41.8% 50.8%, 42.8% 48.2%, 44% 46.5%, 45.4% 45.6%
-  );
-  opacity: 0;
-  transition: opacity .2s;
+  background: var(--shirt-photo) center / 100% 100% no-repeat;
 }
 
-.scene[data-shirt-color="graphite"]::after {
-  filter: grayscale(1) brightness(.23);
-  opacity: 1;
+.scene[data-shirt-color="graphite"] {
+  --shirt-photo: url("gallery-graphite.webp");
 }
 
-.scene[data-shirt-color="gray"]::after {
-  filter: grayscale(1) brightness(.63);
-  opacity: 1;
+.scene[data-shirt-color="gray"] {
+  --shirt-photo: url("gallery-gray.webp");
 }
 
 .scene:not([data-shirt-color="white"]) .shirt {
@@ -318,6 +303,3 @@ dialog {
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .scene::after { transition: none; }
-}
