@@ -13,7 +13,36 @@ const cards = artworks.map((artwork, i) => {
   orbit.append(button);
   return button;
 });
-artworks.forEach((art,i)=>{const dot=document.createElement('button');dot.setAttribute('aria-label',`Show ${art.name}`);dot.addEventListener('click',()=>go(i-current));dots.append(dot);const card=document.createElement('button');card.className='art-card';card.innerHTML=`<img src="${art.file}.jpg" alt="${art.name}" loading="lazy"><span>${art.name}<i>0${i+1}</i></span>`;card.addEventListener('click',()=>{go(i-current);document.querySelector('#gallery').scrollIntoView({behavior:'smooth'});});document.querySelector('.art-grid').append(card);});
+const shirtColors = [
+  { id: 'white', label: 'White', swatch: '#f4f2f0' },
+  { id: 'graphite', label: 'Graphite', swatch: '#29282b' },
+  { id: 'gray', label: 'Gray', swatch: '#929093' },
+];
+const scene = document.querySelector('.scene');
+
+shirtColors.forEach(({ id, label, swatch }) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', `${label} T-shirt`);
+  button.setAttribute('aria-pressed', String(id === 'white'));
+  button.style.setProperty('--swatch', swatch);
+  button.addEventListener('click', () => {
+    scene.dataset.shirtColor = id;
+    [...dots.children].forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+  });
+  dots.append(button);
+});
+
+artworks.forEach((art, i) => {
+  const card = document.createElement('button');
+  card.className = 'art-card';
+  card.innerHTML = `<img src="${art.file}.jpg" alt="${art.name}" loading="lazy"><span>${art.name}<i>0${i+1}</i></span>`;
+  card.addEventListener('click', () => {
+    go(i - current);
+    document.querySelector('.frame').scrollIntoView({ behavior: 'smooth' });
+  });
+  document.querySelector('.art-grid').append(card);
+});
 const slots = [
   { x: '0cqw', y: '12%', scale: '.9', tilt: 0 },
   { x: '23cqw', y: '0%', scale: '1', tilt: -12 },
@@ -40,7 +69,6 @@ function render() {
   const artwork = artworks[current];
   shirt.src = `${artwork.file}.jpg`;
   shirt.alt = `${artwork.name} on T-shirt`;
-  Array.from(dots.children).forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current)));
   document.querySelector('#counter').textContent =
     `${String(current + 1).padStart(2, '0')} / ${String(artworks.length).padStart(2, '0')}`;
 }
